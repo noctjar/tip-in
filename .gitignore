@@ -1,0 +1,11 @@
+node_modules
+.output
+.wxt
+.env*
+.DS_Store
+settings.local.json
+e2e/shots
+design/mockups/out
+design/mockups/shots
+# Loose screenshots
+/*.png

@@ -1,0 +1,15 @@
+# Throwaway Leafen for testing the extension. Loopback only.
+name: leafen-clipper-dev
+services:
+  leafen:
+    image: ghcr.io/leafen-org/leafen:0.10.2
+    ports:
+      - "127.0.0.1:8093:8090"
+    environment:
+      LEAFEN_PUBLISHED_PORT: "8093"
+      LEAFEN_SERVICES: "pages"
+    volumes:
+      - data:/data
+    mem_limit: 2g
+volumes:
+  data:

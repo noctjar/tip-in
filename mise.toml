@@ -1,0 +1,40 @@
+[tools]
+node = "24"
+pnpm = "12.30.1"
+
+[tasks.prepare]
+description = "Generate WXT types"
+run = "pnpm exec wxt prepare"
+
+[tasks.dev]
+description = "Run the extension in dev mode"
+run = "pnpm exec wxt"
+
+[tasks.test]
+description = "Run unit tests"
+run = "pnpm exec vitest run"
+
+[tasks.typecheck]
+description = "Check types"
+depends = ["prepare"]
+run = "pnpm exec tsc --noEmit"
+
+[tasks.build]
+description = "Build the extension"
+run = "pnpm exec wxt build"
+
+[tasks."server:up"]
+description = "Start the throwaway Leafen on 127.0.0.1:8093"
+run = "docker compose -f dev/compose.yaml up -d"
+
+[tasks."server:down"]
+description = "Stop the throwaway Leafen, keeping its data"
+run = "docker compose -f dev/compose.yaml down"
+
+[tasks.e2e]
+description = "Drive the built extension in a real Chrome against the throwaway Leafen (needs CHROME)"
+run = "E2E=1 pnpm exec wxt build && node e2e/save-text.mjs && node e2e/connect.mjs"
+
+[tasks.store]
+description = "Build the package for the Chrome Web Store"
+run = "STORE_BUILD=1 pnpm exec wxt zip"

@@ -1,0 +1,21 @@
+{
+  "name": "tip-in-for-leafen",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@preact/preset-vite": "^2.10.6",
+    "@types/node": "^24.19.5",
+    "fake-indexeddb": "^6.2.9",
+    "happy-dom": "^21.0.4",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2",
+    "wxt": "^0.21.5"
+  },
+  "dependencies": {
+    "defuddle": "0.19.13",
+    "preact": "^11.3.0"
+  },
+  "description": "Chrome extension that saves text, images and pages to a Leafen workspace."
+}

@@ -1,0 +1,63 @@
+.setup { display: flex; min-height: 100%; }
+.side { flex: 1 1 656px; display: flex; flex-direction: column; min-width: 0; max-width: 700px; min-height: 100vh; margin: 0 auto; padding: 56px 56px 48px; }
+
+.brand { display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 600; letter-spacing: -0.015em; }
+.brand-for { font-weight: 400; color: var(--soft); }
+
+.stage { margin: 72px 0 40px; }
+h1 { font-size: 46px; font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
+label { display: block; margin: 0 0 10px; font-size: 16px; font-weight: 700; }
+
+.card { margin-top: 36px; padding: 24px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--card); box-shadow: var(--rest); }
+.field { display: flex; align-items: center; gap: 12px; height: 56px; border-radius: 12px; background: var(--shell); padding: 0 18px; outline: 1.5px solid var(--line-strong); outline-offset: -1.5px; }
+.field:focus-within { outline: 2px solid var(--text); outline-offset: -2px; }
+.field input { flex: 1; min-width: 0; height: 100%; font-size: 20px; letter-spacing: -0.01em; outline: 0; }
+.found { display: flex; align-items: center; gap: 6px; color: var(--soft); white-space: nowrap; }
+.help, .next { color: var(--soft); }
+.help { margin-top: 12px; min-height: 21px; }
+.caution { display: flex; gap: 8px; color: var(--text); }
+.caution .icon { color: var(--alert); margin-top: 1px; }
+.go { height: 54px; font-size: 18px; margin-top: 20px; }
+.next { margin-top: 14px; }
+.by-key { margin-top: 24px; }
+.by-key ol { display: grid; gap: 10px; margin: 0 0 24px; padding-left: 22px; list-style: decimal; line-height: 1.5; }
+.by-key li::marker { font-weight: 700; }
+.by-key a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.card .quiet { margin-top: 12px; }
+.said { margin-top: 14px; font-weight: 500; }
+.said:empty { display: none; }
+.trust { margin-top: auto; }
+
+.who { margin-top: 24px; font-size: 17px; line-height: 1.5; color: var(--soft); overflow-wrap: anywhere; }
+.who b { font-weight: 500; color: var(--text); }
+.first { margin-top: 32px; font-size: 20px; font-weight: 500; line-height: 1.4; letter-spacing: -0.01em; text-wrap: pretty; }
+h2 { margin-top: 32px; font-size: 16px; font-weight: 700; }
+.ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+.ways li { min-height: 104px; padding: 14px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--card); font-size: 18px; font-weight: 700; line-height: 1.25; box-shadow: var(--rest); }
+.ways kbd { font: inherit; white-space: nowrap; }
+.quiet { margin-top: 24px; height: 40px; color: var(--soft); text-decoration: underline; text-underline-offset: 4px; }
+.quiet:hover { color: var(--text); }
+
+/* What Tip-In does, shown once: a marked passage, and the clip it became. */
+.scene { position: sticky; top: 0; flex: 1 1 520px; min-width: 0; height: 100vh; display: grid; place-content: center; padding: 40px; overflow: hidden; background: var(--scene); }
+.sheet { width: min(400px, 100%); padding: 36px 36px 150px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--shell); box-shadow: var(--lift); }
+.sheet b { display: block; font-size: 24px; font-weight: 700; line-height: 1.2; letter-spacing: -0.012em; text-wrap: balance; }
+.sheet p { margin-top: 16px; color: var(--soft); font-size: 16px; line-height: 1.65; }
+.sheet .pen { margin: 0 -0.2em; padding: 0.1em 0.2em; font-weight: 400; }
+.clip { width: min(330px, 90%); margin: -112px -14px 0 auto; padding: 16px 18px 18px; border: 2px solid var(--text); border-radius: 14px; background: var(--shell); box-shadow: var(--lift); }
+.clip p { display: flex; align-items: center; gap: 8px; color: var(--soft); font-size: 15px; }
+.clip p b { color: var(--text); }
+.clip .icon { box-sizing: border-box; width: 26px; height: 26px; padding: 4px; border: 1.5px solid var(--accent-line); border-radius: 50%; background: var(--accent); color: var(--on-accent); stroke-width: 2.6; }
+.clip strong { display: block; margin-top: 12px; font-size: 20px; font-weight: 700; line-height: 1.25; letter-spacing: -0.008em; }
+:root { --scene: #cfe3f7; }
+@media (prefers-color-scheme: dark) { :root { --scene: #182635; } }
+
+@media (max-width: 1000px) { .scene { display: none; } }
+@media (max-width: 560px) {
+  .side { padding: 28px 20px; }
+  .stage { margin-top: 48px; }
+  h1 { font-size: 36px; }
+  .card { padding: 18px; }
+  .ways { grid-template-columns: 1fr; }
+  .ways li { min-height: 0; }
+}
