@@ -12,7 +12,7 @@ import { keepOriginal, keepPreview, readOriginal } from '@/lib/pictures';
 import { Problem, Unreachable } from '@/lib/problem';
 import { resume, sendsUnasked, watchWaiting } from '@/lib/resume';
 import * as shelf from '@/lib/shelf';
-import { type Connection, forgetConnection, lockStorage, readConnection, writeConnection } from '@/lib/vault';
+import { type Connection, lockStorage, readConnection, writeConnection } from '@/lib/vault';
 import type { Home, Place, Replies, Reply, Request, Tile } from '@/lib/view';
 import { SHORTCUT } from '@/ui/words';
 
@@ -97,7 +97,7 @@ async function send(tile: Tile, clip: Clip, started: Connection | null): Promise
       return;
     }
     await shelf.settleTile(tile.id, { problem: sentence(error) });
-    if (error instanceof Problem && error.signedOut) await signedOut();
+    if (error instanceof Problem && error.signedOut) await shelf.closeAccount(started);
   }
 }
 
@@ -168,11 +168,6 @@ async function findHomes(): Promise<Home[]> {
   }
   const best = last && homes.find((home) => sameHome(home, last));
   return best ? [best, ...homes.filter((home) => home !== best)] : homes;
-}
-
-async function signedOut(): Promise<void> {
-  await forgetConnection();
-  await shelf.closeAccount();
 }
 
 const FRAMES_WAIT = 1000;
@@ -531,12 +526,15 @@ async function savedTile(id: string): Promise<Tile & { blocks: number }> {
 }
 
 async function answer(request: Request): Promise<Reply<unknown>> {
+  let started: Connection | null = null;
   try {
+    started = await readConnection();
     const handle = answers[request.type] as (r: Request) => Promise<unknown>;
     return { ok: true, value: await handle(request) };
   } catch (error) {
-    if (error instanceof Problem && error.signedOut) await signedOut();
-    return { ok: false, problem: sentence(error) };
+    const signedOut = error instanceof Problem && error.signedOut;
+    if (signedOut) await shelf.closeAccount(started);
+    return { ok: false, problem: sentence(error), signedOut };
   }
 }
 

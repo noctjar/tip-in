@@ -74,7 +74,10 @@ const CHECK_APART = 10_000;
 
 /** Never says anything: a server that is off is no news until the person asks it for something. */
 const check = (id?: string) =>
-  send({ type: 'check', id }).catch((error: unknown) => console.warn('Could not check on saved clips', error));
+  send({ type: 'check', id }).catch((error: unknown) => {
+    // An ended connection already shows as the Connect screen.
+    if (!(error instanceof Problem && error.signedOut)) console.warn('Could not check on saved clips', error);
+  });
 
 /** Looks when the panel opens, the page changes, or the person comes back to it. Never on a timer. */
 function useChecks(pageId: string | undefined) {

@@ -1,7 +1,7 @@
 import { browser } from 'wxt/browser';
 import type { Clip } from './clip';
 import { clearPictures, prunePictures } from './pictures';
-import type { Connection } from './vault';
+import { type Connection, readConnection } from './vault';
 import type { Account, Home, Missing, Place, Tile, View } from './view';
 
 const MAX_TILES = 60;
@@ -76,8 +76,18 @@ export function openAccount(
   });
 }
 
-/** Keeps the tiles, so nothing is lost while the person connects again. */
-export const closeAccount = () => browser.storage.local.remove(['account', 'waiting']);
+/**
+ * Signs out once the server ended the connection the work began with, unless the person connected again meanwhile.
+ * Keeps the tiles, so nothing is lost until then.
+ */
+export function closeAccount(ended: Connection | null): Promise<void> {
+  return inTurn(async () => {
+    const now = await readConnection();
+    // A renewed key keeps its clientId, and every sign-in gets a new one.
+    if (now && (now.origin !== ended?.origin || now.clientId !== ended.clientId)) return;
+    await browser.storage.local.remove(['connection', 'account', 'waiting']);
+  });
+}
 
 export const forgetEverything = () =>
   inTurn(async () => {

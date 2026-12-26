@@ -46,7 +46,3 @@ export async function readLoose(): Promise<Connection | null> {
 export function writeLoose(connection: Connection | null): Promise<void> {
   return browser.storage.local.set({ [LOOSE]: connection });
 }
-
-export function forgetConnection(): Promise<void> {
-  return browser.storage.local.remove(KEY);
-}

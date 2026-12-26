@@ -125,7 +125,7 @@ test('a failed save keeps the words and says why', async () => {
   await show([tile('a', { place: page })], { place: page });
   await click(button('Title'));
   await type(input('Title for this clip'), 'A name');
-  saveReply = { ok: false, problem: 'Leafen did not answer.' };
+  saveReply = { ok: false, problem: 'Leafen did not answer.', signedOut: false };
   await click(button('Add title'));
   expect(input('Title for this clip').value).toBe('A name');
   expect(root.querySelector('form [role=alert]')!.textContent).toBe('Leafen did not answer.');

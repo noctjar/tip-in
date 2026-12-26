@@ -4,6 +4,7 @@ import { browser } from 'wxt/browser';
 import { fakeBrowser } from 'wxt/testing/fake-browser';
 import type { Clip } from './clip';
 import * as shelf from './shelf';
+import { type Connection, readConnection } from './vault';
 import type { Account, Tile } from './view';
 
 const clip: Clip = { blocks: [{ type: 'paragraph', spans: [{ text: 'hello' }] }], source: null };
@@ -14,10 +15,13 @@ const tile = (id: string, status: Tile['status'] = 'saving'): Tile => ({
 const account = (origin: string, personId: string): Account => ({
   origin, reach: 'encrypted', personId, personName: 'Mina', workspaces: [],
 });
-const open = (origin: string, personId = 'mina') =>
+const connection = (origin: string, clientId = 'c'): Connection => ({
+  origin, issuer: origin, clientId, accessToken: 'a', refreshToken: 'r', expiresAt: 1,
+});
+const open = (origin: string, personId = 'mina', clientId = 'c') =>
   shelf.openAccount(
     account(origin, personId),
-    { origin, issuer: origin, clientId: 'c', accessToken: 'a', refreshToken: 'r', expiresAt: 1 },
+    connection(origin, clientId),
     null,
   );
 const mina = account('https://a.test', 'mina');
@@ -32,12 +36,29 @@ describe('shelf', () => {
   it('keeps the shelf for the same person and clears it for another', async () => {
     await open('https://a.test');
     await shelf.addTile(tile('a'), clip, mina);
-    await shelf.closeAccount();
+    await shelf.closeAccount(connection('https://a.test'));
     await open('https://a.test');
     expect(await tiles()).toHaveLength(1);
     await open('https://a.test', 'noor');
     expect(await tiles()).toBeUndefined();
     expect(await shelf.readClip('a')).toBeNull();
+  });
+
+  it('signs out when its connection ended, also after a renewal', async () => {
+    await shelf.closeAccount({ ...connection('https://a.test'), accessToken: 'older', refreshToken: 'older' });
+    expect(await readConnection()).toBeNull();
+    expect(await shelf.readAccount()).toBeNull();
+  });
+
+  it('keeps a connection made while the old one was found to have ended', async () => {
+    const old = connection('https://a.test');
+    // Not awaited: the sign-out comes in while the new connection is being stored.
+    const opening = open('https://a.test', 'mina', 'new');
+    await Promise.all([opening, shelf.closeAccount(old)]);
+    expect(await readConnection()).toMatchObject({ clientId: 'new' });
+    expect(await shelf.readAccount()).toEqual(mina);
+    await shelf.closeAccount(null);
+    expect(await readConnection()).toMatchObject({ clientId: 'new' });
   });
 
   it('puts nothing on the shelf of somebody who connected meanwhile', async () => {
@@ -90,7 +111,7 @@ describe('shelf', () => {
     expect(await shelf.takeHeldClip()).toBeNull();
 
     await shelf.holdClip(clip);
-    await shelf.closeAccount();
+    await shelf.closeAccount(connection('https://a.test'));
     expect(await shelf.takeHeldClip()).toBeNull();
 
     await shelf.holdClip(clip);
@@ -127,7 +148,7 @@ describe('shelf', () => {
   it('drops the shelf when a different server is connected, not the same one', async () => {
     await open('https://one.example');
     await shelf.addTile(tile('a', 'failed'), clip, account('https://one.example', 'mina'));
-    await shelf.closeAccount();
+    await shelf.closeAccount(connection('https://a.test'));
     await open('https://one.example');
     expect(await tiles()).toHaveLength(1);
 

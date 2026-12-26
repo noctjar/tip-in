@@ -167,7 +167,7 @@ test('a workspace filter appears only when there are several', async () => {
 });
 
 test('trying the same new page again keeps its id, and a change makes a new one', async () => {
-  answer = (request) => (request.type === 'new-page' ? { ok: false, problem: 'No answer.' } : usual(request));
+  answer = (request) => (request.type === 'new-page' ? { ok: false, problem: 'No answer.', signedOut: false } : usual(request));
   await open();
   await type('Sea');
   await click(button('New page'));

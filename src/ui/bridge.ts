@@ -14,7 +14,7 @@ export async function send<T extends Request['type']>(
     throw Object.assign(new Problem('Tip-In did not answer. Close this and open it again.'), { cause });
   }
   if (!reply) throw new Problem('Tip-In did not answer. Close this and open it again.');
-  if (!reply.ok) throw new Problem(reply.problem);
+  if (!reply.ok) throw new Problem(reply.problem, reply.signedOut);
   return reply.value;
 }
 

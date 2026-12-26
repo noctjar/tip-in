@@ -166,4 +166,4 @@ export interface Replies {
   'set-pages-go': null;
 }
 
-export type Reply<T> = { ok: true; value: T } | { ok: false; problem: string };
+export type Reply<T> = { ok: true; value: T } | { ok: false; problem: string; signedOut: boolean };
